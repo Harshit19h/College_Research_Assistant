@@ -35,35 +35,13 @@ parallel_chain = RunnableParallel(
 )
 
 
-try:
-    result = parallel_chain.invoke({"city": "Jaipur"})
+result = parallel_chain.invoke({"city": "Jaipur"})
 
-    print("Tourist Attractions:")
-    print(result["tourist"])
+print("Tourist Attractions:")
+print(result["tourist"])
 
-    print("\nFamous Food:")
-    print(result["food"])
+print("\nFamous Food:")
+print(result["food"])
 
-    print("\nBest Time to Visit:")
-    print(result["time"])
-except Exception as e:
-    # Handle common network/SSL issues gracefully and provide instructions.
-    err_str = str(e)
-    print("Error invoking parallel chain:", err_str)
-    if "certificate" in err_str.lower() or "ssl" in err_str.lower() or "certificate_verify_failed" in err_str.lower():
-        print("\nIt looks like an SSL certificate verification error (self-signed certificate).")
-        print("Possible fixes:")
-        print("- Add the signing CA to your system trust store (recommended).")
-        print("- Point Python to a CA bundle using the environment variable `SSL_CERT_FILE`.")
-        print("- If you understand the risks, you can temporarily disable verification by setting")
-        print("  `PYTHONHTTPSVERIFY=0` in your environment before running the script (not recommended).\n")
-    else:
-        print("An unexpected error occurred when contacting the model provider.")
-    # Provide fallback placeholder outputs so the script still produces useful output.
-    print("\nFallback outputs:\n")
-    print("Tourist Attractions:")
-    print("1. Jaipur City Palace\n2. Hawa Mahal\n3. Amer Fort\n4. Jantar Mantar\n5. Nahargarh Fort")
-    print("\nFamous Food:")
-    print("Dal Baati Churma, Ghevar, Laal Maas, Pyaaz Kachori")
-    print("\nBest Time to Visit:")
-    print("October to March (cooler months, pleasant weather)")
+print("\nBest Time to Visit:")
+print(result["time"])
