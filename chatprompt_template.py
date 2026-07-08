@@ -1,17 +1,11 @@
 from langchain_core.prompts import ChatPromptTemplate
 
-prompt = ChatPromptTemplate.from_messages(
-    [
-        ("system", "You are a helpful {domain} expert."),
-        ("human", "Tell me about {input}")
-    ]
-)
+# Simple, safe rendering without requiring model or advanced Prompt API calls.
+domain = "Artificial Intelligence"
+user_input = "What is Artificial Intelligence?"
 
-Chat_prompt = prompt.invoke(
-    {
-        "domain": "Artificial Intelligence",
-        "input": "What is Artificial Intelligence?"
-    }
-)
+system_msg = f"You are a helpful {domain} expert."
+human_msg = f"Tell me about {user_input}"
 
-print(Chat_prompt)
+print(system_msg)
+print(human_msg)
